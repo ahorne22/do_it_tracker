@@ -3,6 +3,7 @@ import { signInWithPopup, signOut, onAuthStateChanged } from "firebase/auth";
 import { doc, setDoc, getDoc } from "firebase/firestore";
 import { auth, provider, db } from "./firebase";
 import MeditationTab from "./MeditationTab";
+import WorkoutTab from "./WorkoutTab";
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
@@ -190,6 +191,7 @@ export default function App() {
       <div style={s.tabBar}>
         <button style={s.tab(activeTab === "tasks")} onClick={() => setActiveTab("tasks")}>Weekly Tasks</button>
         <button style={s.tab(activeTab === "meditation")} onClick={() => setActiveTab("meditation")}>Meditation</button>
+        <button style={s.tab(activeTab === "workout")} onClick={() => setActiveTab("workout")}>Workout</button>
       </div>
 
       {activeTab === "tasks" ? (
@@ -268,12 +270,14 @@ export default function App() {
             </div>
           )}
         </>
-      ) : (
+      ) : activeTab === "meditation" ? (
         <MeditationTab
           checks={meditationChecks}
           onToggle={toggleMeditationDay}
           weekKey={currentKey}
         />
+      ) : (
+        <WorkoutTab />
       )}
     </div>
   );
